@@ -1,6 +1,6 @@
 import utils
 
-def tie_breaker(roller) -> int:
+def tie_breaker() -> int:
     flag = True
     while flag:
         flag = False
@@ -15,12 +15,12 @@ def tie_breaker(roller) -> int:
         else:
             flag = True
 
-def turn_decision(player) -> str | tuple[int, int] | None:
-    print(player["name"] + "'s turn")
-    print("your score : " + player["score"] + " | your opponent's score : ")
-    decision = input("choose to roll the dice or to pass")
+def turn_decision(player_current, player_opponent) -> str | tuple[int, int] | None:
+    print(player_current["name"] + "'s turn")
+    print("your score : " + str(player_current["score"]) + " | your opponent's score : " + str(player_opponent["score"]))
+    decision = input("choose to roll the dice or to pass : ")
     while decision != "r" and decision != "p":
-        decision = input("choose to roll the dice or to pass")
+        decision = input("Incorrect input, please try again\nchoose to roll the dice or to pass :")
     if decision == "r":
         return utils.roll_two_d6()
     else:
